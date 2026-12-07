@@ -10,6 +10,7 @@
     "lint:fix": "eslint --fix .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:cm-session": "node --import tsx --test test/cm-session.test.mts",
     "postinstall": "tsx folder-rename.ts --utb"
   },
   "dependencies": {
