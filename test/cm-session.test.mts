@@ -159,10 +159,7 @@ test('Sanity call targets the right project with the caller token and an abort s
   stubFetch(happyPath(['editor']));
   await route.GET(req());
   const sanity = fetchCalls[0];
-  assert.equal(
-    sanity.url,
-    `https://api.sanity.io/v2021-06-07/projects/${PROJECT_ID}?includeMembers=true`,
-  );
+  assert.equal(sanity.url, `https://api.sanity.io/v2021-06-07/projects/${PROJECT_ID}?includeMembers=true`);
   assert.equal(new Headers(sanity.init?.headers).get('authorization'), 'Bearer good-token');
   assert.ok(sanity.init?.signal instanceof AbortSignal);
 });
@@ -262,10 +259,7 @@ for (const role of ['administrator', 'editor']) {
     assert.equal(cm.init?.method, 'PUT');
     assert.ok(cm.init?.signal instanceof AbortSignal);
     const headers = new Headers(cm.init?.headers);
-    assert.equal(
-      headers.get('authorization'),
-      `Basic ${Buffer.from('dummy-key-for-tests:x').toString('base64')}`,
-    );
+    assert.equal(headers.get('authorization'), `Basic ${Buffer.from('dummy-key-for-tests:x').toString('base64')}`);
     assert.deepEqual(JSON.parse(String(cm.init?.body)), {
       Email: 'fireridge@teequest.net',
       Chrome: 'All',
